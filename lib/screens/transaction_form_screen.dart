@@ -16,6 +16,7 @@ class TransactionFormScreen extends StatefulWidget {
 class _TransactionFormScreenState extends State<TransactionFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
+  final _descriptionController = TextEditingController();
 
   DateTime _selectedDate = DateTime.now();
   String? _selectedCategory;
@@ -30,6 +31,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
 
     if (widget.transaction != null) {
       _amountController.text = widget.transaction!.amount.toString();
+      _descriptionController.text = widget.transaction!.description ?? '';
       _selectedDate = widget.transaction!.date;
       _selectedCategory = widget.transaction!.category;
       _isExpense = widget.transaction!.isExpense;
@@ -64,6 +66,9 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
   Future<void> _saveTransaction() async {
     if (_formKey.currentState!.validate() && _selectedCategory != null) {
       final amount = double.parse(_amountController.text);
+      final description = _descriptionController.text.trim().isEmpty
+          ? null
+          : _descriptionController.text.trim();
 
       final transaction = KakeboTransaction(
         id: widget.transaction?.id,
@@ -71,6 +76,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
         amount: amount,
         category: _selectedCategory!,
         isExpense: _isExpense,
+        description: description,
       );
 
       if (widget.transaction == null) {
@@ -92,6 +98,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
   @override
   void dispose() {
     _amountController.dispose();
+    _descriptionController.dispose();
     super.dispose();
   }
 
@@ -161,6 +168,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
 
                     // Category dropdown
                     DropdownButtonFormField<String>(
+                      initialValue: _selectedCategory,
                       decoration: const InputDecoration(
                         labelText: 'Catégorie',
                         border: OutlineInputBorder(),
@@ -182,6 +190,18 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
                         }
                         return null;
                       },
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Description field
+                    TextFormField(
+                      controller: _descriptionController,
+                      decoration: const InputDecoration(
+                        labelText: 'Description (optionnel)',
+                        border: OutlineInputBorder(),
+                      ),
+                      maxLines: 3,
+                      keyboardType: TextInputType.multiline,
                     ),
                     const SizedBox(height: 16),
 

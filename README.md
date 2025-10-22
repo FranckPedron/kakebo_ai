@@ -20,3 +20,9 @@ A new Flutter app entirely developed by AI
 
 
 4) Modifie la présentation de la page d'accueil pour afficher les transactions selon le mois
+
+
+5) Ajoute la gestion des prélèvements automatiques
+
+
+6) Ajoute un champ pour que l'on puisse ajouter une description dans les transactions

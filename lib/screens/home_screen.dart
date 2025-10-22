@@ -133,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 subtitle: Text(
-                  '${transaction.category}\n${DateFormat('dd/MM/yyyy').format(transaction.date)}',
+                  '${transaction.category}\n${DateFormat('dd/MM/yyyy').format(transaction.date)}${transaction.description != null && transaction.description!.isNotEmpty ? '\n${transaction.description}' : ''}',
                 ),
                 isThreeLine: true,
                 trailing: Row(

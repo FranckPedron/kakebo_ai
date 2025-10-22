@@ -327,7 +327,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                                     ),
                                   ),
                                 );
-                              }).toList(),
+                              }),
                             ],
 
                             const SizedBox(height: 24),
@@ -382,7 +382,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                                     ),
                                   ),
                                 );
-                              }).toList(),
+                              }),
                             ],
                           ],
                         ),

@@ -21,8 +21,9 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: _createDB,
+      onUpgrade: _upgradeDB,
     );
   }
 
@@ -45,7 +46,8 @@ class DatabaseHelper {
         date $textType,
         amount $realType,
         category $textType,
-        isExpense $intType
+        isExpense $intType,
+        description TEXT
       )
     ''');
 
@@ -57,6 +59,13 @@ class DatabaseHelper {
     await db.insert('categories', {'name': 'Santé'});
     await db.insert('categories', {'name': 'Salaire'});
     await db.insert('categories', {'name': 'Autres'});
+  }
+
+  Future _upgradeDB(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      // Add description column to transactions table
+      await db.execute('ALTER TABLE transactions ADD COLUMN description TEXT');
+    }
   }
 
   // Category CRUD operations

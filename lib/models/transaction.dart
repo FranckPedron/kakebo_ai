@@ -4,6 +4,7 @@ class KakeboTransaction {
   final double amount;
   final String category;
   final bool isExpense; // true for expense, false for income
+  final String? description;
 
   KakeboTransaction({
     this.id,
@@ -11,6 +12,7 @@ class KakeboTransaction {
     required this.amount,
     required this.category,
     required this.isExpense,
+    this.description,
   });
 
   Map<String, dynamic> toMap() {
@@ -20,6 +22,7 @@ class KakeboTransaction {
       'amount': amount,
       'category': category,
       'isExpense': isExpense ? 1 : 0,
+      'description': description,
     };
   }
 
@@ -30,6 +33,7 @@ class KakeboTransaction {
       amount: map['amount'] as double,
       category: map['category'] as String,
       isExpense: (map['isExpense'] as int) == 1,
+      description: map['description'] as String?,
     );
   }
 
@@ -39,6 +43,7 @@ class KakeboTransaction {
     double? amount,
     String? category,
     bool? isExpense,
+    String? description,
   }) {
     return KakeboTransaction(
       id: id ?? this.id,
@@ -46,6 +51,7 @@ class KakeboTransaction {
       amount: amount ?? this.amount,
       category: category ?? this.category,
       isExpense: isExpense ?? this.isExpense,
+      description: description ?? this.description,
     );
   }
 }
