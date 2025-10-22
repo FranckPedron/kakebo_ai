@@ -6,7 +6,7 @@ A new Flutter app entirely developed by AI
 
 1) Développe moi un Kakebo, qui est un livre de comptes japonais, qui permet d'avoir un rapport mensuel ou trimestriel
    de ses finances.
-   Utilise le framework Next et Tailwind pour le Css.
+   Utilise le framework Flutter.
    On doit pouvoir enregistrer des transactions, les modifier ou les supprimer.
    Les transactions doivent comporter une date, un montant, une catégorie.
    Les rapports doivent résumer les dépenses par catégorie et donner le total.
